@@ -1,44 +1,59 @@
-import { useState } from 'react'
-import './App.css'
-import { Reveal } from './components/Reveal'
-import Navbar from './components/Navbar'
-import Hero from './components/Hero'
-import About from './components/about'
-import WhySustainable from './components/whysus'
-import Services from './components/Services'
-import Products from './components/Products'
-import Contact from './components/Contact'
+﻿import { useEffect, useState } from "react";
+import { Theme } from "@astryxdesign/core/theme";
+import { themes, defaultThemeSlug } from "./astryx-themes";
+import "./index.css";
+import Navbar from "./components/Navbar";
+import Hero from "./components/Hero";
+import About from "./components/About";
+import WhySustainable from "./components/whysus";
+import Services from "./components/Services";
+import Products from "./components/Products";
+import Contact from "./components/Contact";
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [pathname, setPathname] = useState(window.location.pathname);
+
+  useEffect(() => {
+    const handleNavigation = () => {
+      setPathname(window.location.pathname);
+      window.scrollTo({ top: 0, behavior: "auto" });
+    };
+
+    window.addEventListener("popstate", handleNavigation);
+    return () => window.removeEventListener("popstate", handleNavigation);
+  }, []);
+
+  useEffect(() => {
+    if (window.location.hash && pathname === "/") {
+      const target = document.querySelector(window.location.hash);
+      if (target) {
+        window.requestAnimationFrame(() => {
+          target.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      }
+    }
+  }, [pathname]);
+
+  const page = pathname === "/products" ? <Products showAll /> : (
+    <>
+      <Hero />
+      <About />
+      <WhySustainable />
+      <Services />
+      <Products />
+      <Contact />
+    </>
+  );
 
   return (
-    <main className="overflow-x-hidden antialised text-neutral-800">
+    <Theme theme={themes[defaultThemeSlug]}>
       <Navbar />
-
-      <Reveal width="100%">
-        <Hero />
-      </Reveal>
-
-      <Reveal width="100%">
-        <About />
-      </Reveal>
-
-      <Reveal width="100%">
-        <WhySustainable />
-      </Reveal>
-
-      <Reveal width="100%">
-        <Services />
-      </Reveal>
-
-      <Reveal width="100%">
-        <Products />
-      </Reveal>
-
-      <Contact />
-    </main>
-  )
+      <main style={{ paddingTop: 88 }}>
+        {page}
+        {pathname === "/products" ? <Contact /> : null}
+      </main>
+    </Theme>
+  );
 }
 
-export default App
+export default App;

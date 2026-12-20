@@ -1,67 +1,112 @@
-import { PRODUCTS_CONTENT } from "../assets";
-import { Reveal } from "./Reveal";
+﻿import { useMemo, useState } from "react";
+import { PRODUCT_CATEGORIES } from "../assets/products";
+import { Section } from "@astryxdesign/core/Section";
+import { Button } from "@astryxdesign/core/Button";
 
-const Products = () => {
+const categoryLabel = (name) => name.replace(" Products", "");
+
+const Products = ({ showAll = false }) => {
+  const categories = useMemo(
+    () => PRODUCT_CATEGORIES.map((c) => ({ ...c, label: categoryLabel(c.name) })),
+    []
+  );
+  const [active, setActive] = useState("All");
+
+  const visibleCategories =
+    active === "All" ? categories : categories.filter((c) => c.label === active);
+
+  const homeItems = categories.map((c) => ({
+    name: c.label,
+    image: c.items[0]?.image,
+    count: c.items.length,
+  }));
+
+  const goToProducts = (e) => {
+    e.preventDefault();
+    window.history.pushState({}, "", "/products");
+    window.dispatchEvent(new PopStateEvent("popstate"));
+  };
+
   return (
-    <section id="products" className="py-24 bg-[#fdfaf3] scroll-mt-28 overflow-hidden">
-      <div className="max-w-7xl mx-auto px-6">
-        
-        <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
-          <div className="max-w-2xl">
-            <Reveal>
-              <h2 className="text-6xl md:text-8xl font-black uppercase tracking-tighter text-[#333] leading-none">
-                Our <span className="text-[#0a7055]">Products</span>
+    <Section id="products" variant="muted" padding={0}>
+      <div className="pg-section-pad pg-section-muted">
+        <div className="pg-container">
+          <div className="pg-products-head">
+            <div style={{ maxWidth: 720 }}>
+              <p className="pg-eyebrow">Products</p>
+              <h2 className="pg-h2">
+                {showAll ? "Our product range" : "Packaging and products made from natural materials"}
               </h2>
-            </Reveal>
-            <Reveal index={1}>
-              <p className="mt-6 text-xl md:text-2xl text-neutral-600 font-medium italic">
-                Every product we supply is engineered to be part of the solution.
+              <p className="pg-lead">
+                {showAll
+                  ? "Browse our range across natural materials. If you need a specific size, quantity, or custom option, we can help."
+                  : "From packaging to everyday essentials, we offer options made with bamboo, jute, paper, leaf, wood, and more."}
               </p>
-            </Reveal>
+            </div>
+            {!showAll && (
+              <Button label="View all products" variant="ghost" href="/products" onClick={goToProducts} />
+            )}
           </div>
-        </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
-          {PRODUCTS_CONTENT.map((product, index) => (
-            <Reveal key={index} index={index}>
-              <div className="group relative bg-white rounded-[2rem] overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 border border-neutral-100">
-                
-                {/* Image Container - Fixed Aspect Ratio */}
-                <div className="h-[350px] md:h-[450px] overflow-hidden relative bg-neutral-200">
-                  <div className="absolute top-6 left-6 z-10">
-                     <span className="bg-[#0a7055] text-white px-4 py-2 rounded-full text-xs font-black uppercase tracking-widest shadow-lg">
-                       {product.tag}
-                     </span>
+          {showAll && (
+            <div className="pg-filter-row">
+              {["All", ...categories.map((c) => c.label)].map((label) => (
+                <Button
+                  key={label}
+                  label={label}
+                  size="sm"
+                  variant={active === label ? "primary" : "secondary"}
+                  onClick={() => setActive(label)}
+                />
+              ))}
+            </div>
+          )}
+
+          {!showAll ? (
+            <div className="pg-grid-products">
+              {homeItems.map((item) => (
+                <a key={item.name} href="/products" onClick={goToProducts} className="pg-link-plain">
+                  <div className="pg-photo-frame">
+                    <img src={item.image} alt={item.name} loading="lazy" width="1200" height="900" className="pg-photo" />
                   </div>
-
-                  <img 
-                    src={product.image} 
-                    alt={product.title} 
-                    loading="lazy"
-                    width="600"
-                    height="450"
-                    className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                    style={{ willChange: "transform" }} 
-                  />
-                  
-                  {/* Overlay - Simplified for performance */}
-                  <div className="absolute inset-0 bg-black/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
+                  <div className="pg-product-meta">
+                    <div className="pg-product-row">
+                      <h3 className="pg-product-name">{item.name}</h3>
+                      <span className="pg-product-count">{item.count} items</span>
+                    </div>
+                    <p className="pg-product-sub">View products</p>
+                  </div>
+                </a>
+              ))}
+            </div>
+          ) : (
+            <div>
+              {visibleCategories.map((category) => (
+                <div key={category.slug} className="pg-category-block">
+                  <div className="pg-category-head">
+                    <h3 className="pg-category-title">{category.label}</h3>
+                    <span className="pg-product-count">
+                      {category.items.length} {category.items.length === 1 ? "item" : "items"}
+                    </span>
+                  </div>
+                  <div className="pg-grid-items">
+                    {category.items.map((product) => (
+                      <article key={product.image}>
+                        <div className="pg-photo-frame-sm">
+                          <img src={product.image} alt={product.name} loading="lazy" width="800" height="800" className="pg-photo-square" />
+                        </div>
+                        <p className="pg-item-name">{product.name}</p>
+                        <p className="pg-item-cat">{category.label}</p>
+                      </article>
+                    ))}
+                  </div>
                 </div>
-                
-                <div className="p-8 md:p-10">
-                  <h3 className="text-3xl md:text-4xl font-black uppercase tracking-tighter text-[#333] mb-4">
-                    {product.title}
-                  </h3>
-                  <p className="text-lg text-neutral-500 leading-relaxed max-w-prose">
-                    {product.description}
-                  </p>
-                </div>
-              </div>
-            </Reveal>
-          ))}
+              ))}
+            </div>
+          )}
         </div>
       </div>
-    </section>
+    </Section>
   );
 };
 

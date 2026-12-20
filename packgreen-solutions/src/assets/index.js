@@ -1,5 +1,5 @@
-import hero from "./assets/hero.webp";
-import hero2  from "./assets/hero2.webp";
+﻿import hero from "./assets/hero.webp";
+import hero2 from "./assets/hero2.webp";
 import hero3 from "./assets/hero3.webp";
 import about from "./assets/about.webp";
 import product1 from "./assets/product1.webp";
@@ -8,93 +8,103 @@ import product3 from "./assets/product3.webp";
 import product4 from "./assets/product4.webp";
 
 export const LINKS = [
-  {
-    name: "Home",
-    link: "#home",
-  },
-  {
-    name: "About Us",
-    link: "#about",
-  },
-  {
-    name: "Services",
-    link: "#services",
-  },
-  {
-    name: "Products",
-    link: "#products",
-  },
-  {
-    name: "Contact",
-    link: "#contact",
-  },
+  { name: "Home", link: "/" },
+  { name: "About", link: "/#about" },
+  { name: "Services", link: "/#services" },
+  { name: "Products", link: "/products" },
+  { name: "Contact", link: "/#contact" },
 ];
 
 export const HERO_CONTENT = {
-  title: "PACK GREEN LIFE GREEN",
-  subtitle: "Empowering SME's for sustainability.",
+  title: "Packaging that fits your business and the planet",
+  subtitle: "Sustainable packaging supplies for small and medium businesses in Canada.",
   image: hero,
   image2: hero2,
   image3: hero3,
 };
 
 export const ABOUT_CONTENT = {
-  title: "ABOUT US",
-  subtitle: "We are now in the world where using sustainable packaging is more powerful than ever for making a greener world to live. It is a time to say no to single-use plastic packaging because sustainability is no longer just a concept. It is an eco-friendly packaging global movement, businesses are feeling heat. Take a while and think how many packs you open in a week and those is eco-friendly or not. If “Not” then a question arises “What are we doing to be greener?”  PackGreen is committed to supply sustainable packaging that is bi-degradable, recyclable, no environment impact, by eliminating single-use plastic, thermocol, Styrofoam etc.  With our solutions, you can prepare for the future. PackGreen provides for your brand using bespoke quantities, dimensions, and designs.",
-  image: about
-}
+  title: "About PackGreen",
+  subtitle:
+    "PackGreen supplies practical packaging alternatives to single-use plastic. We help businesses choose biodegradable, recyclable, and lower-impact options that suit their products, with custom sizes, quantities, and designs available when you need them.",
+  image: about,
+};
 
 export const WHY_CONTENT = {
-  title: "Why Sustainable Packaging?",
-  subtitle1: "Eco-friendly choice",
-  subtitle2: "Lowest prices",
-  subtitle3: "Re usable",
-  subtitle4: "Reliable",
-  subtitle5: "Perfect for any use",
-  subtitle6: "No environmental impact."
-}
+  title: "Why sustainable packaging",
+  items: [
+    {
+      title: "Lower-impact materials",
+      description: "Options made to reduce reliance on single-use plastic.",
+    },
+    {
+      title: "Made for real use",
+      description: "Packaging chosen for the product, the shipment, and the way you work.",
+    },
+    {
+      title: "Reusable where possible",
+      description: "Durable formats that can serve more than one trip when the use case allows.",
+    },
+    {
+      title: "Custom fit",
+      description: "Sizes and formats that help protect products without unnecessary material.",
+    },
+    {
+      title: "Reliable supply",
+      description: "Straightforward support from inquiry to delivery.",
+    },
+    {
+      title: "A clearer choice",
+      description: "Packaging that reflects the values your customers care about.",
+    },
+  ],
+};
 
 export const SERVICES_CONTENT = [
   {
-    title: "Packaging built for your specific needs",
+    title: "Packaging built for your product",
     description:
-      "We don't believe in one-size-fits-all. PackGreen provides custom dimensions and structural designs tailored to your product’s unique shape and weight, ensuring maximum protection with zero waste.",
+      "We help you choose dimensions and formats that fit your product's size and weight, so it arrives protected without excess material.",
   },
   {
-    title: "On-time delivery. Quick response.",
+    title: "Responsive supply and delivery",
     description:
-      "Sustainability shouldn't slow you down. Our streamlined supply chain ensures quick response times and on-time delivery, helping your business transition to green packaging without missing a beat.",
+      "From first inquiry to delivery, we keep the process clear and practical so you can switch to better packaging with confidence.",
   },
   {
-    title: "Customized packaging.",
+    title: "Custom branding",
     description:
-      "Elevate your unboxing experience. We offer bespoke branding and printing on all sustainable materials, allowing you to showcase your commitment to the planet without sacrificing your aesthetic.",
+      "Add your branding to sustainable materials for packaging that looks considered and feels consistent with your business.",
   },
 ];
 
 export const PRODUCTS_CONTENT = [
   {
-    title: "Compostable Mailers",
-    description: "Plant-based shipping bags that disappear in months, not centuries. High-tensile strength for secure delivery.",
+    title: "Compostable mailers",
+    description:
+      "Plant-based shipping mailers for lightweight parcels and everyday ecommerce orders.",
     image: product1,
-    tag: "Compostable"
+    tag: "Compostable",
   },
   {
-    title: "Recycled Fiber Boxes",
-    description: "Heavy-duty corrugated containers made from 100% post-consumer waste. Perfect for bulk shipping.",
+    title: "Recycled fiber boxes",
+    description:
+      "Corrugated boxes made with recycled fiber for shipping, storage, and retail packing.",
     image: product2,
-    tag: "Recyclable"
+    tag: "Recycled fiber",
   },
   {
-    title: "Eco-Friendly Protective Wrap",
-    description: "A sustainable alternative to plastic bubble wrap. Engineered from reinforced Kraft paper.",
+    title: "Protective paper wrap",
+    description:
+      "Paper-based protective wrap for cushioning products without plastic bubble wrap.",
     image: product3,
-    tag: "Sustainable"
+    tag: "Paper-based",
   },
   {
-    title: "Bespoke Food Containers",
-    description: "Biodegradable packaging designed for the food industry. Oil-resistant and 100% plastic-free.",
+    title: "Food containers",
+    description:
+      "Food packaging options designed for takeout and prepared foods, with plastic-free choices available.",
     image: product4,
-    tag: "Eco-Friendly"
-  }
+    tag: "Food packaging",
+  },
 ];
