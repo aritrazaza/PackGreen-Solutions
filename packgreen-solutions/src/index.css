@@ -167,8 +167,10 @@ img {
 }
 .pg-hero-rotphrase { display: inline-block; }
 .pg-hero-rotphrase-active { animation: pg-phrase-in 220ms ease-out; }
-.pg-hero-rotphrase-inner { font-style: normal; color: inherit; }
-.pg-hero-rotphrase-keyword { font-style: italic; color: #4f8a45; }
+.pg-hero-rotphrase-inner { font-style: normal; color: inherit; word-break: keep-all; overflow-wrap: normal; }
+.pg-hero-rotphrase-keyword { font-style: italic; color: #4f8a45; display: inline; word-break: keep-all; }
+.pg-hero-wordchunk { display: inline-block; white-space: nowrap; word-break: keep-all; }
+.pg-hero-space { display: inline; }
 @keyframes pg-phrase-in {
   from { transform: translateY(0.12em); }
   to { transform: translateY(0); }
@@ -280,7 +282,20 @@ img {
   .pg-section-pad { padding: 64px 0; }
   .pg-grid-3, .pg-grid-products, .pg-grid-items, .pg-form-row { grid-template-columns: 1fr; }
   .pg-form-card { padding: 24px; }
-  .pg-hero-sub { font-size: 18px; }
+  .pg-hero-eyebrow { display: none; }
+  .pg-hero-shell-center { min-height: auto; padding-top: 56px; padding-bottom: 48px; align-items: flex-start; }
+  .pg-hero-copy-center { text-align: left; margin: 0; max-width: 100%; }
+  .pg-hero-title { font-size: clamp(44px, 12.2vw, 72px); line-height: 0.98; letter-spacing: -0.035em; }
+  .pg-hero-line { white-space: normal; }
+  .pg-hero-wordmark { display: inline-flex; flex-wrap: wrap; white-space: normal; gap: 0.08em 0.22em; justify-content: flex-start; align-items: flex-end; max-width: 100%; }
+  .pg-hero-mark { height: 0.7em; margin-left: 0.06em; align-self: center; }
+  .pg-hero-rotator { font-size: clamp(28px, 7.8vw, 46px); line-height: 1.2; min-height: 2.4em; margin-top: 14px; color: #4f5a4f; }
+  .pg-hero-rotphrase { max-width: 100%; text-wrap: balance; }
+  .pg-hero-rotphrase-keyword { white-space: nowrap; }
+  .pg-hero-sub { font-size: 18px; margin-left: 0; margin-right: 0; max-width: 100%; }
+  .pg-hero-actions { justify-content: flex-start; }
+  .pg-h2 { font-size: clamp(30px, 8.4vw, 42px); line-height: 1.12; }
+  .pg-lead { font-size: 17px; line-height: 1.75; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

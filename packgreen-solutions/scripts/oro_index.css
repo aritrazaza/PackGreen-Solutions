@@ -1,0 +1,169 @@
+﻿/* Palette + type primitives are generated from @oro/tokens — see scripts/generate-tokens.mjs. */
+@import './generated/tokens.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --site-header-height: calc(48px + 0.8rem + 1px);
+  --site-footer-height: 56px;
+
+  /* ── Redesign: semantic theme tokens. Default = dark (no flash). ── */
+  --color-bg:       var(--oro-plum-deep);
+  --color-fg:       var(--oro-cream);
+  --color-fg-faint: var(--oro-cream-70);
+  --color-fg-light: var(--oro-cream-45);
+  --color-fg-line:  var(--oro-cream-line);
+  --color-accent:   var(--oro-gold);
+}
+
+:root[data-theme="dark"] {
+  --color-bg:       var(--oro-plum-deep);
+  --color-fg:       var(--oro-cream);
+  --color-fg-faint: var(--oro-cream-70);
+  --color-fg-line:  var(--oro-cream-line);
+  --color-accent:   var(--oro-gold);
+}
+
+:root[data-theme="light"] {
+  --color-bg:       var(--oro-cream);
+  --color-fg:       var(--oro-ink);
+  --color-fg-faint: var(--oro-faint);
+  --color-fg-line:  var(--oro-faint-line);
+  --color-accent:   var(--oro-plum-deep);
+}
+
+::selection {
+  background-color: rgba(212, 168, 83, 0.3);
+  color: inherit;
+}
+
+::-moz-selection {
+  background-color: rgba(212, 168, 83, 0.3);
+  color: inherit;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  overflow-x: clip;
+  /* Dark is the default theme — paint plum immediately to avoid a flash before React mounts. */
+  background: var(--color-bg);
+  font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'Segoe UI', sans-serif;
+}
+
+a, button, input {
+  transition: all 0.25s ease;
+}
+
+.oro-lowercase,
+.oro-lowercase :where(button, select, option),
+.oro-lowercase :where(input, textarea)::placeholder {
+  text-transform: lowercase;
+}
+
+.oro-lowercase :where(input, textarea) {
+  text-transform: none;
+}
+
+/* Keyboard focus — gold ring reads on both plum and cream (see design-system
+   hover/focus convention). Only :focus-visible, so mouse clicks stay clean. */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--oro-focus-ring);
+  outline-offset: 2px;
+}
+
+/* Scroll reveal */
+.section-reveal {
+  opacity: 0;
+  transform: translate3d(0, 40px, 0) scale(0.985);
+  transform-origin: center top;
+  will-change: transform, opacity;
+  transition:
+    opacity 900ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 1000ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.section-reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section-reveal { opacity: 1; transform: none; transition: none; }
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.animate-spin { animation: spin 1s linear infinite; }
+
+button:active, .btn:active {
+  transform: scale(0.98);
+}
+
+/* Text controls use their label alone; named icon-only controls keep their icon. */
+:where(a, button):not([aria-label]) [data-button-icon] {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :where(button, a) [data-button-icon] {
+    transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  :where(button, a):not(:disabled):focus-visible [data-button-icon] {
+    transform: translateY(-2px);
+  }
+
+  :where(button, a):not(:disabled):focus-visible [data-button-icon="right"] { transform: translateX(3px); }
+  :where(button, a):not(:disabled):focus-visible [data-button-icon="left"] { transform: translateX(-3px); }
+  :where(button, a):not(:disabled):focus-visible [data-button-icon="down"] { transform: translateY(2px); }
+  :where(button, a):not(:disabled):focus-visible [data-button-icon="up-right"] { transform: translate(2px, -2px); }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :where(button, a):not(:disabled):hover [data-button-icon] {
+    transform: translateY(-2px);
+  }
+
+  :where(button, a):not(:disabled):hover [data-button-icon="right"] { transform: translateX(3px); }
+  :where(button, a):not(:disabled):hover [data-button-icon="left"] { transform: translateX(-3px); }
+  :where(button, a):not(:disabled):hover [data-button-icon="down"] { transform: translateY(2px); }
+  :where(button, a):not(:disabled):hover [data-button-icon="up-right"] { transform: translate(2px, -2px); }
+}
+
+/* Smooth scroll */
+html { scroll-behavior: smooth; }
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@media (max-width: 700px) {
+  :root {
+    --site-header-height: calc(40px + 0.9rem + 1px);
+    --site-footer-height: 94px;
+  }
+}
+

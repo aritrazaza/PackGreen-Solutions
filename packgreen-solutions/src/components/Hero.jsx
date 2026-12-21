@@ -92,6 +92,7 @@ const Hero = () => {
             <span className="pg-hero-line">
               <span className="pg-hero-wordmark">
                 <span className="pg-hero-word">{renderChars(TOP_LEFT, TOP_START)}</span>
+                <span className="pg-hero-word">{renderChars(TOP_RIGHT, TOP_RIGHT_START)}</span>
                 <img
                   src={logoMark}
                   alt=""
@@ -99,7 +100,6 @@ const Hero = () => {
                   className="pg-hero-mark"
                   style={{ "--char-delay": `${LOGO_DELAY}ms` }}
                 />
-                <span className="pg-hero-word">{renderChars(TOP_RIGHT, TOP_RIGHT_START)}</span>
               </span>
             </span>
             <span className="pg-hero-rotator" aria-live="polite">
