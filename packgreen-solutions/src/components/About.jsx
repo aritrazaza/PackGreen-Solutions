@@ -19,8 +19,12 @@ const About = () => {
           </div>
 
           <div className="pg-copy">
-            <p className="pg-eyebrow">About</p>
-            <h2 className="pg-h2">{ABOUT_CONTENT.title}</h2>
+            <h2 className="pg-h2">
+              About{" "}
+              <span className="pg-about-brand">
+                Pack<span className="pg-about-brand-green">Green</span>
+              </span>
+            </h2>
             <p className="pg-lead">{ABOUT_CONTENT.subtitle}</p>
             <div style={{ marginTop: 28 }}>
               <Button

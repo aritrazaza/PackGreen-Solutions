@@ -25,10 +25,9 @@ const Contact = () => {
       <div className="pg-section-pad">
         <div className="pg-container pg-contact-grid">
           <div>
-            <p className="pg-eyebrow">Contact</p>
             <h2 className="pg-h2">Let's find the right packaging for your business</h2>
             <p className="pg-lead">
-              Tell us what you ship or serve, and we'll help you find a practical, lower-impact option.
+              Tell us what you ship or serve. We’ll help Canadian SMEs choose practical, lower-impact packaging that fits the product and supports compliance goals.
             </p>
 
             <div className="pg-contact-list">
@@ -56,7 +55,7 @@ const Contact = () => {
             <div className="pg-approach">
               <p className="pg-card-title" style={{ marginTop: 0 }}>Our approach</p>
               <p className="pg-card-desc">
-                We focus on packaging that is practical for your business and easier on the environment than single-use plastic.
+                We help businesses replace single-use plastic with biodegradable, recyclable, and cost-conscious packaging, with clear guidance from selection to delivery.
               </p>
             </div>
           </div>

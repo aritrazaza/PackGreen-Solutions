@@ -13,7 +13,6 @@ const Services = () => {
       <div className="pg-section-pad">
         <div className="pg-container pg-split-services">
           <div className="pg-copy">
-            <p className="pg-eyebrow">Services</p>
             <h2 className="pg-h2">Practical help, from choice to delivery</h2>
             <p className="pg-lead">
               We make it easier for businesses to move away from single-use plastic with packaging that fits the product and the day-to-day work behind it.

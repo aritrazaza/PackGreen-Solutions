@@ -11,7 +11,6 @@ const WhySustainable = () => {
       <div className="pg-section-pad pg-section-muted">
         <div className="pg-container">
           <div style={{ maxWidth: 680, marginBottom: 40 }}>
-            <p className="pg-eyebrow">Why it matters</p>
             <h2 className="pg-h2">{WHY_CONTENT.title}</h2>
           </div>
 

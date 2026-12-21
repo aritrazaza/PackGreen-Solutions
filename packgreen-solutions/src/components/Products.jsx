@@ -33,7 +33,6 @@ const Products = ({ showAll = false }) => {
         <div className="pg-container">
           <div className="pg-products-head">
             <div style={{ maxWidth: 720 }}>
-              <p className="pg-eyebrow">Products</p>
               <h2 className="pg-h2">
                 {showAll ? "Our product range" : "Packaging and products made from natural materials"}
               </h2>

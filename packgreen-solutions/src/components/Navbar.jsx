@@ -35,7 +35,7 @@ const Navbar = () => {
           ))}
           <div className="pg-nav-actions">
             <Button label="Call us" variant="ghost" size="sm" icon={<Icon icon={RiPhoneLine} size="sm" color="inherit" />} href="tel:+14378781352" />
-            <Button label="Email us" variant="secondary" size="sm" icon={<Icon icon={RiMailLine} size="sm" color="inherit" />} href="mailto:info@packgreen.ca" />
+            <Button label="Email us" variant="secondary" size="sm" icon={<Icon icon={RiMailLine} size="sm" color="inherit" />} href="mailto:info@packgreen.ca" onClick={() => { window.location.href = "mailto:info@packgreen.ca"; }} />
           </div>
         </nav>
 

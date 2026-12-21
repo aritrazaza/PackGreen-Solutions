@@ -31,7 +31,7 @@ export const ABOUT_CONTENT = {
 };
 
 export const WHY_CONTENT = {
-  title: "Why sustainable packaging",
+  title: "Why sustainable packaging?",
   items: [
     {
       title: "Lower-impact materials",
