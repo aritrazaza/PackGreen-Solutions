@@ -1,5 +1,5 @@
 ﻿import { useState } from "react";
-import logo from "../assets/logo2-light.png";
+import logo from "../assets/logo-navbar.svg";
 import { LINKS } from "../assets/index";
 import { Button } from "@astryxdesign/core/Button";
 import { Icon } from "@astryxdesign/core/Icon";

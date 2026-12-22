@@ -86,13 +86,10 @@ const Hero = () => {
     <section id="home" className="pg-hero pg-hero-simple">
       <div className="pg-hero-shell pg-hero-shell-center">
         <div className="pg-hero-copy pg-hero-copy-center">
-          <p className="pg-hero-eyebrow pg-hero-eyebrow-dark">Eco packaging for Canadian businesses</p>
-
           <h1 className="pg-hero-title pg-hero-title-dark" aria-label={`Sustainable packaging ${phraseText}`}>
             <span className="pg-hero-line">
               <span className="pg-hero-wordmark">
                 <span className="pg-hero-word">{renderChars(TOP_LEFT, TOP_START)}</span>
-                <span className="pg-hero-word">{renderChars(TOP_RIGHT, TOP_RIGHT_START)}</span>
                 <img
                   src={logoMark}
                   alt=""
@@ -100,6 +97,7 @@ const Hero = () => {
                   className="pg-hero-mark"
                   style={{ "--char-delay": `${LOGO_DELAY}ms` }}
                 />
+                <span className="pg-hero-word">{renderChars(TOP_RIGHT, TOP_RIGHT_START)}</span>
               </span>
             </span>
             <span className="pg-hero-rotator" aria-live="polite">
